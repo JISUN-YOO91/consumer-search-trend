@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.kakao_tokens.json
+data/
+.streamlit/secrets.toml

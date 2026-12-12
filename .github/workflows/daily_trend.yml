@@ -1,0 +1,62 @@
+name: Daily Consumer Search Trend to KakaoTalk
+
+on:
+  schedule:
+    # UTC 23:20 = 한국시간(KST) 매일 오전 08:20
+    - cron: "20 23 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "네이버 데이터랩 분석 기간 (일, 기본 14)"
+        required: false
+        default: "14"
+      kakao_mode:
+        description: "전송 대상 (me / friends / both)"
+        required: false
+        default: "me"
+
+jobs:
+  collect-and-send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run trend collector and send KakaoTalk briefing
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_RECEIVER_UUIDS: ${{ secrets.KAKAO_RECEIVER_UUIDS }}
+          KAKAO_RECEIVER_NAMES: ${{ secrets.KAKAO_RECEIVER_NAMES }}
+          KAKAO_DEFAULT_URL: "https://news.naver.com"
+          OUTPUT_FORMAT: "all"
+        run: |
+          DAYS="${{ github.event.inputs.days }}"
+          if [ -z "$DAYS" ]; then
+            DAYS="14"
+          fi
+          MODE="${{ github.event.inputs.kakao_mode }}"
+          if [ -z "$MODE" ]; then
+            MODE="me"
+          fi
+          python trend_collector.py --once --days "$DAYS" --kakao-mode "$MODE"
+
+      - name: Upload daily trend report artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consumer-trend-${{ github.run_id }}
+          path: data/
+          retention-days: 30

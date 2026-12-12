@@ -1,0 +1,164 @@
+{
+  "schedule_time": "08:30",
+  "lookback_days": 14,
+  "google_trends_limit": 10,
+  "enrich_buzz_top_n": 5,
+  "device": "",
+  "gender": "",
+  "ages": [],
+  "kakao": {
+    "mode": "me",
+    "default_url": "https://news.naver.com",
+    "include_google_trends": true,
+    "include_shopping_categories": true,
+    "include_watchlist": true,
+    "google_top_n": 5,
+    "refresh_token_issued_at": "",
+    "plain_template_id": null
+  },
+  "shopping_categories": [
+    {
+      "name": "패션/의류",
+      "cid": "50000000",
+      "keywords": [
+        "패션 트렌드",
+        "아우터 추천",
+        "코디 추천",
+        "패딩",
+        "니트"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "화장품/뷰티",
+      "cid": "50000002",
+      "keywords": [
+        "올리브영 추천",
+        "스킨케어",
+        "선크림",
+        "화장품 추천",
+        "뷰티 디바이스"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "디지털/가전",
+      "cid": "50000003",
+      "keywords": [
+        "로봇청소기",
+        "가전 추천",
+        "무선 이어폰",
+        "노트북 추천",
+        "공기청정기"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "식품/F&B",
+      "cid": "50000006",
+      "keywords": [
+        "밀키트 추천",
+        "다이어트 식품",
+        "제로음료",
+        "맛집 추천",
+        "디저트"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "생활/건강",
+      "cid": "50000008",
+      "keywords": [
+        "영양제 추천",
+        "유산균",
+        "수면템",
+        "생활꿀템",
+        "다이소 추천템"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "스포츠/레저",
+      "cid": "50000007",
+      "keywords": [
+        "러닝화 추천",
+        "캠핑용품",
+        "홈트레이닝",
+        "등산복",
+        "골프용품"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "가구/인테리어",
+      "cid": "50000004",
+      "keywords": [
+        "인테리어 소품",
+        "침대 매트리스",
+        "조명 추천",
+        "원룸 꾸미기",
+        "정리수납"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "출산/육아",
+      "cid": "50000005",
+      "keywords": [
+        "유모차 추천",
+        "육아템",
+        "아기 간식",
+        "기저귀 추천",
+        "어린이 영양제"
+      ],
+      "enabled": true
+    }
+  ],
+  "watchlist_groups": [
+    {
+      "group_name": "AI·테크 소비",
+      "keywords": [
+        "AI 가전",
+        "챗GPT",
+        "AI 노트북",
+        "스마트글래스"
+      ]
+    },
+    {
+      "group_name": "헬시플레저·건강",
+      "keywords": [
+        "저속노화",
+        "혈당관리",
+        "단백질 쉐이크",
+        "제로슈거"
+      ]
+    },
+    {
+      "group_name": "가성비·다이소·편의점",
+      "keywords": [
+        "다이소 추천템",
+        "편의점 신상",
+        "가성비 뷰티",
+        "듀프 화장품"
+      ]
+    },
+    {
+      "group_name": "홈뷰티·셀프케어",
+      "keywords": [
+        "뷰티 디바이스",
+        "PDRN",
+        "두피케어",
+        "홈에스테틱"
+      ]
+    },
+    {
+      "group_name": "시즌·선물·여행",
+      "keywords": [
+        "겨울 여행",
+        "연말 선물",
+        "호캉스",
+        "크리스마스 케이크"
+      ]
+    }
+  ]
+}
