@@ -85,7 +85,7 @@ DEFAULT_WATCHLIST_GROUPS: list[dict[str, Any]] = [
 ]
 
 DEFAULT_CONFIG: dict[str, Any] = {
-    "schedule_time": "08:30",
+    "schedule_time": "00:00",
     "lookback_days": 14,
     "google_trends_limit": 10,
     "enrich_buzz_top_n": 5,

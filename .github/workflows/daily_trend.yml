@@ -2,8 +2,8 @@ name: Daily Consumer Search Trend to KakaoTalk
 
 on:
   schedule:
-    # UTC 23:20 = 한국시간(KST) 매일 오전 08:20
-    - cron: "20 23 * * *"
+    # UTC 15:00 = 한국시간(KST) 매일 밤 12시 (00:00)
+    - cron: "0 15 * * *"
   workflow_dispatch:
     inputs:
       days:

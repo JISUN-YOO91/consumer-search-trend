@@ -42,10 +42,10 @@
   .\.venv\Scripts\python.exe trend_collector.py --once
   ```
 
-### 4. 매일 지정 시각(기본 08:30) 자동 실행 스케줄러
+### 4. 매일 지정 시각(기본 00:00 / 밤 12시) 자동 실행 스케줄러
 - `run_scheduler.bat` 더블클릭 또는:
   ```powershell
-  .\.venv\Scripts\python.exe trend_collector.py --time 08:30
+  .\.venv\Scripts\python.exe trend_collector.py --time 00:00
   ```
 
 ### 5. 관심 키워드·소비 분야·실행 시각 대화형 설정

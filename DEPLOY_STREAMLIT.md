@@ -38,7 +38,7 @@
 
 ---
 
-## 4단계: (선택) PC 꺼져도 매일 오전 08:20 자동 카톡 발송 (GitHub Actions)
+## 4단계: (선택) PC 꺼져도 매일 밤 12시(00:00) 자동 카톡 발송 (GitHub Actions)
 
 1. GitHub 저장소 → **Settings → Secrets and variables → Actions → New repository secret**
 2. 아래 5개 Secret 등록:
